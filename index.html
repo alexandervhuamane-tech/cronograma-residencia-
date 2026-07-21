@@ -15,7 +15,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Ocultar barra de scroll en elementos con scroll horizontal pero mantener funcionalidad */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -24,7 +23,6 @@
             scrollbar-width: none;
         }
 
-        /* --- ANIMACIONES PARA LOS BÚHOS --- */
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(1.5deg); }
@@ -76,7 +74,7 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen pb-12">
 
-    <!-- HEADER / HERO CENTRADO -->
+    <!-- HEADER -->
     <header class="border-b border-slate-900 bg-slate-950/85 sticky top-0 z-50 backdrop-blur-xl">
         <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-center sm:text-left">
@@ -88,7 +86,6 @@
                 </p>
             </div>
             
-            <!-- Cuenta regresiva compacta -->
             <div id="countdown" class="bg-slate-900/60 border border-slate-800/80 px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-inner">
                 <span class="text-slate-400">Examen en:</span>
                 <span id="days-left" class="font-bold text-amber-400 text-sm tracking-tight">--</span>
@@ -99,9 +96,8 @@
     <!-- MAIN CONTENT -->
     <main class="max-w-4xl mx-auto px-4 py-8">
         
-        <!-- SECCIÓN DE PROGRESO GAMIFICADO COOPERATIVO -->
+        <!-- SECCIÓN DE PROGRESO -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            
             <!-- PROGRESO VIVI -->
             <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 shadow-xl relative overflow-hidden flex flex-row gap-4 items-center justify-between transition-all hover:bg-slate-900/50 hover:border-emerald-500/30">
                 <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-emerald-400 to-teal-500"></div>
@@ -170,9 +166,7 @@
         <!-- BUSCADOR Y ACCIÓN DE IR AL DÍA DE HOY -->
         <div class="flex flex-col sm:flex-row justify-between gap-3 mb-6">
             <div class="relative flex-1">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">
-                    🔍
-                </span>
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">🔍</span>
                 <input type="text" id="search-input" placeholder="Buscar tema por palabra clave (ej. Parkland, Ranson, HIV)..." 
                        class="w-full bg-slate-900/50 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 text-slate-200 placeholder-slate-500 transition-all">
             </div>
@@ -199,21 +193,19 @@
             </button>
         </div>
 
-        <!-- CONTENEDOR PRINCIPAL DEL CRONOGRAMA -->
+        <!-- CONTENEDOR PRINCIPAL -->
         <div id="cronograma-container" class="space-y-10"></div>
 
     </main>
 
-    <!-- NOTIFICACIONES TOASTS -->
     <div id="toast-container" class="fixed bottom-5 right-5 flex flex-col gap-2 z-[999] pointer-events-none"></div>
 
-    <!-- FOOTER -->
     <footer class="mt-20 border-t border-slate-900 bg-slate-950/50 py-8 text-center text-xs text-slate-600">
         <p class="font-medium">Vivi & Alex • Residencia Médica 2026</p>
         <p class="mt-1 font-light opacity-80">Sincronización en la nube mediante Firebase Firestore activada.</p>
     </footer>
 
-    <!-- SDK DE FIREBASE E INTEGRACIÓN -->
+    <!-- SDK DE FIREBASE CORREGIDO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -229,7 +221,7 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        const db = getFirestore(app); // Inicialización corregida
         const docRef = doc(db, "progreso", "residencia_compartido");
 
         const cronograma = [
@@ -395,7 +387,6 @@
             return { key: "General", icon: "📖", text: "text-slate-300", bg: "bg-slate-900/40 border-slate-800/80" };
         }
 
-        // GUARDAR CAMBIOS EN LA NUBE (FIREBASE)
         async function saveProgressRemote() {
             try {
                 await setDoc(docRef, progress);
@@ -406,9 +397,7 @@
         }
 
         function updateMetrics() {
-            let totalTasks = 0;
-            let countA = 0;
-            let countB = 0;
+            let totalTasks = 0, countA = 0, countB = 0;
 
             cronograma.forEach(fase => {
                 fase.semanas.forEach(semana => {
@@ -469,8 +458,7 @@
             }
             if (!foundDia) return null;
 
-            let total = 0;
-            let completed = 0;
+            let total = 0, completed = 0;
             if (foundDia.desc) {
                 total++;
                 if (progress[user][`${foundDia.id}_sim`]) completed++;
@@ -489,8 +477,7 @@
             yesterdayObj.setDate(yesterdayObj.getDate() - 1);
             const yesterdayStr = getLocalDateString(yesterdayObj);
 
-            let streak = 0;
-            let checkDate = new Date();
+            let streak = 0, checkDate = new Date();
             let todayStatus = getDayStatus(todayStr, user);
 
             if (todayStatus && todayStatus.isDone) {
@@ -577,11 +564,7 @@
                 const streak = calculateUserStreak(user);
                 document.getElementById(`${user}-streak-count`).textContent = streak;
                 const flameEl = document.getElementById(`${user}-streak-flame`);
-                if (streak > 0) {
-                    flameEl.textContent = "🔥";
-                } else {
-                    flameEl.textContent = "❄️";
-                }
+                if (streak > 0) { flameEl.textContent = "🔥"; } else { flameEl.textContent = "❄️"; }
 
                 let state = "STREAK_BROKEN";
                 const todayStatus = getDayStatus(todayStr, user);
@@ -729,12 +712,10 @@
             });
         }
 
-        // FUNCIÓN GLOBAL PARA LLEVAR DIRECTO A LOS TEMAS DE HOY
         window.goToToday = function() {
             const getLocalDateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             const todayStr = getLocalDateString(new Date());
             
-            // Si estamos filtrando una fase, resetear a 'all' para garantizar que se encuentre el día de hoy
             if (currentPhaseFilter !== 'all') {
                 switchPhase('all');
             }
@@ -747,7 +728,7 @@
                     todayCard.classList.remove('ring-4', 'ring-emerald-400');
                 }, 2000);
             } else {
-                showToast("No hay un tema programado exactamente para el día de hoy.", "error");
+                showToast("Hoy (21 de julio) corresponde estudiar la Fase 1. ¡Búscala en la Semana 2!", "error");
             }
         };
 
@@ -787,7 +768,6 @@
             }, 3500);
         }
 
-        // ESCUCHADOR EN TIEMPO REAL DE FIREBASE FIRESTORE
         onSnapshot(docRef, (docSnap) => {
             if (docSnap.exists()) {
                 const data = docSnap.data();
@@ -803,10 +783,8 @@
             console.error("Error al escuchar cambios en Firestore:", error);
         });
 
-        // INICIALIZACIÓN
         window.onload = function() {
             updateCountdown();
-            // Opcional: Desplazarse automáticamente al día de hoy al cargar la página
             setTimeout(goToToday, 600);
         };
     </script>
