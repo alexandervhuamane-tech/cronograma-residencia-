@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Plan Maestro Residencia 2026 Vivi y Alex</title>
+    <!-- Tailwind CSS para diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+
+        /* Ocultar barra de scroll en elementos con scroll horizontal pero mantener funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* --- ANIMACIONES PARA LOS BÚHOS --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .anim-float { animation: float 3.5s ease-in-out infinite; }
+
+        @keyframes wing-flap {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(12deg); }
+        }
+        @keyframes wing-flap-left {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-12deg); }
+        }
+        .anim-wing-r { animation: wing-flap 0.5s ease-in-out infinite; transform-origin: left bottom; }
+        .anim-wing-l { animation: wing-flap-left 0.5s ease-in-out infinite; transform-origin: right bottom; }
+
+        @keyframes studying {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-1.5deg); }
+        }
+        .anim-studying { animation: studying 4s ease-in-out infinite; }
+
+        @keyframes steam {
+            0%, 100% { transform: translateY(0px) scaleX(1); opacity: 0.1; }
+            50% { transform: translateY(-6px) scaleX(1.3); opacity: 0.8; }
+        }
+        .anim-steam { animation: steam 2.2s ease-in-out infinite; }
+
+        @keyframes sigh {
+            0%, 100% { transform: translateY(0px) scaleY(1); }
+            50% { transform: translateY(3px) scaleY(0.95); }
+        }
+        .anim-sigh { animation: sigh 4s ease-in-out infinite; }
+
+        @keyframes tear-fall {
+            0% { transform: translateY(0px) scale(1); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(18px) scale(0.4); opacity: 0; }
+        }
+        .anim-tear { animation: tear-fall 1.8s infinite; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.5); border-color: rgba(16, 185, 129, 0.8); }
+        }
+        .glow-today { animation: pulse-glow 2.5s infinite; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-12">
+
+    <!-- HEADER / HERO CENTRADO -->
+    <header class="border-b border-slate-900 bg-slate-950/85 sticky top-0 z-50 backdrop-blur-xl">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <h1 class="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+                    🎯 Plan Maestro Residencia 2026 Vivi y Alex
+                </h1>
+                <p class="text-[11px] text-slate-400 mt-1 font-medium tracking-wide">
+                    Estudio Cruzado de Alta Rentabilidad • Sincronización en la Nube Activa ☁️
+                </p>
+            </div>
+            
+            <!-- Cuenta regresiva compacta -->
+            <div id="countdown" class="bg-slate-900/60 border border-slate-800/80 px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-inner">
+                <span class="text-slate-400">Examen en:</span>
+                <span id="days-left" class="font-bold text-amber-400 text-sm tracking-tight">--</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- SECCIÓN DE PROGRESO GAMIFICADO COOPERATIVO -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            
+            <!-- PROGRESO VIVI -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 shadow-xl relative overflow-hidden flex flex-row gap-4 items-center justify-between transition-all hover:bg-slate-900/50 hover:border-emerald-500/30">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-emerald-400 to-teal-500"></div>
+                
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-end mb-1">
+                        <h3 class="text-sm font-bold text-slate-200 tracking-wide uppercase flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Progreso de Vivi
+                        </h3>
+                        <span id="userA-pct" class="text-xl font-black text-emerald-400 tracking-tight">0%</span>
+                    </div>
+                    
+                    <div class="w-full bg-slate-950/80 rounded-full h-2.5 border border-slate-800/50 p-[2px] mb-2">
+                        <div id="userA-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-1.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-medium">
+                        <span id="userA-count" class="font-bold text-emerald-400">0</span> / <span class="total-tasks font-bold">0</span> hitos conquistados
+                    </p>
+                    
+                    <div class="mt-3 flex items-center gap-2 bg-emerald-950/20 border border-emerald-900/40 rounded-xl px-3 py-1.5 w-fit">
+                        <span id="userA-streak-flame" class="text-sm">🔥</span>
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none">Racha Actual</span>
+                            <span class="text-xs font-extrabold text-emerald-400 mt-0.5"><span id="userA-streak-count">0</span> días</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-24 h-24 flex items-center justify-center relative bg-slate-950/60 rounded-xl border border-slate-800/80 p-1 shrink-0" id="userA-owl-container"></div>
+            </div>
+
+            <!-- PROGRESO ALEX -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-5 shadow-xl relative overflow-hidden flex flex-row gap-4 items-center justify-between transition-all hover:bg-slate-900/50 hover:border-cyan-500/30">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-cyan-400 to-blue-500"></div>
+                
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-end mb-1">
+                        <h3 class="text-sm font-bold text-slate-200 tracking-wide uppercase flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            Progreso de Alex
+                        </h3>
+                        <span id="userB-pct" class="text-xl font-black text-cyan-400 tracking-tight">0%</span>
+                    </div>
+                    
+                    <div class="w-full bg-slate-950/80 rounded-full h-2.5 border border-slate-800/50 p-[2px] mb-2">
+                        <div id="userB-bar" class="bg-gradient-to-r from-cyan-500 to-blue-400 h-1.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-medium">
+                        <span id="userB-count" class="font-bold text-cyan-400">0</span> / <span class="total-tasks font-bold">0</span> hitos conquistados
+                    </p>
+                    
+                    <div class="mt-3 flex items-center gap-2 bg-cyan-950/20 border border-cyan-900/40 rounded-xl px-3 py-1.5 w-fit">
+                        <span id="userB-streak-flame" class="text-sm">🔥</span>
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider leading-none">Racha Actual</span>
+                            <span class="text-xs font-extrabold text-cyan-400 mt-0.5"><span id="userB-streak-count">0</span> días</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-24 h-24 flex items-center justify-center relative bg-slate-950/60 rounded-xl border border-slate-800/80 p-1 shrink-0" id="userB-owl-container"></div>
+            </div>
+        </section>
+
+        <!-- BUSCADOR Y ACCIÓN DE IR AL DÍA DE HOY -->
+        <div class="flex flex-col sm:flex-row justify-between gap-3 mb-6">
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 text-sm">
+                    🔍
+                </span>
+                <input type="text" id="search-input" placeholder="Buscar tema por palabra clave (ej. Parkland, Ranson, HIV)..." 
+                       class="w-full bg-slate-900/50 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 text-slate-200 placeholder-slate-500 transition-all">
+            </div>
+            <div>
+                <button onclick="goToToday()" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 shadow-lg">
+                    🎯 Ir al Día de Hoy
+                </button>
+            </div>
+        </div>
+
+        <!-- TABS DE FILTRO DE FASES -->
+        <div class="bg-slate-900/40 p-1 border border-slate-850 rounded-xl mb-8 flex overflow-x-auto no-scrollbar gap-1">
+            <button onclick="switchPhase('all')" id="tab-all" class="phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center bg-slate-800 text-slate-100">
+                Ver Todo
+            </button>
+            <button onclick="switchPhase('fase1')" id="tab-fase1" class="phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center text-slate-400 hover:text-slate-200">
+                🚀 Fase 1: Cimentación
+            </button>
+            <button onclick="switchPhase('fase2')" id="tab-fase2" class="phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center text-slate-400 hover:text-slate-200">
+                ⚡ Fase 2: Inmersión Diaria
+            </button>
+            <button onclick="switchPhase('final')" id="tab-final" class="phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center text-slate-400 hover:text-slate-200">
+                🛑 Cierre Flash
+            </button>
+        </div>
+
+        <!-- CONTENEDOR PRINCIPAL DEL CRONOGRAMA -->
+        <div id="cronograma-container" class="space-y-10"></div>
+
+    </main>
+
+    <!-- NOTIFICACIONES TOASTS -->
+    <div id="toast-container" class="fixed bottom-5 right-5 flex flex-col gap-2 z-[999] pointer-events-none"></div>
+
+    <!-- FOOTER -->
+    <footer class="mt-20 border-t border-slate-900 bg-slate-950/50 py-8 text-center text-xs text-slate-600">
+        <p class="font-medium">Vivi & Alex • Residencia Médica 2026</p>
+        <p class="mt-1 font-light opacity-80">Sincronización en la nube mediante Firebase Firestore activada.</p>
+    </footer>
+
+    <!-- SDK DE FIREBASE E INTEGRACIÓN -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4gpxouKNavUIoT-CZzGOmxMRGsHEtUJk",
+            authDomain: "cronograma-enarm-2026.firebaseapp.com",
+            projectId: "cronograma-enarm-2026",
+            storageBucket: "cronograma-enarm-2026.firebasestorage.app",
+            messagingSenderId: "892579026761",
+            appId: "1:892579026761:web:53feeadf5b5778e0ab6c98",
+            measurementId: "G-142MD06CKL"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const docRef = doc(db, "progreso", "residencia_compartido");
+
+        const cronograma = [
+            {
+                faseId: "fase1",
+                faseTitulo: "🚀 FASE 1: Cimentación Cruzada y Estrategia",
+                faseDesc: "Semanas integradas con 2 simulacros semanales (Miércoles y Domingos). Enfoque en los trillizos diarios mezclados de alta rentabilidad.",
+                semanas: [
+                    {
+                        semanaNum: 1,
+                        rango: "Del 16 al 19 de Julio",
+                        dias: [
+                            { id: "s1d1", dateStr: "2026-07-16", dia: "Jueves 16 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Neurología: Escala de Coma de Glasgow y correlación clínica", "Gineco-Obstetricia: Diagnóstico diferencial de tipos de aborto", "Salud Pública: Niveles de Prevención de Leavell y Clark", "Cardiología: Criterios de Framingham (Insuficiencia Cardíaca)"] },
+                            { id: "s1d2", dateStr: "2026-07-17", dia: "Viernes 17 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Neumología: Escala CURB-65 para toma de decisiones en NAC", "Gastroenterología: Clasificación de Forrest para HDA no variceal", "Infectología: Definiciones de Sepsis-3 y escala qSOFA", "Pediatría: Planes de Rehidratación Oral (A, B y C)"] },
+                            { id: "s1d3", dateStr: "2026-07-18", dia: "Sábado 18 Jul", tipo: "Intensivo", desc: "Sábado de 6 Temas", temas: ["Cirugía: Escala de Alvarado (Apendicitis Aguda)", "Gestión de Salud: Niveles de atención en salud y categorización", "Cardiología: Crisis hipertensivas (Urgencia vs Emergencia)", "Neonatología: Test de APGAR rápido", "Epidemiología: Cálculo e interpretación de Odds Ratio (OR) y Riesgo Relativo (RR)", "Epidemiología: Sensibilidad y Especialidad"] },
+                            { id: "s1d4", dateStr: "2026-07-19", dia: "Domingo 19 Jul", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE SIMULACRO 1 (Diagnóstico, 100 preguntas)", temas: ["Realizar Simulacro de 100 preguntas bajo condiciones reales", "Análisis exhaustivo del Taller de Errores en pareja"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 2,
+                        rango: "Del 20 al 26 de Julio",
+                        dias: [
+                            { id: "s2d1", dateStr: "2026-07-20", dia: "Lunes 20 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Infectología: Criterios de Dengue y signos de alarma", "Gineco-Obstetricia: Preeclampsia con y sin criterios de severidad", "Salud Pública: Indicadores (Tasas de Mortalidad Materna/Infantil)"] },
+                            { id: "s2d2", dateStr: "2026-07-21", dia: "Martes 21 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Gastroenterología: Erradicación de Helicobacter pylori (Esquema de 1ra línea)", "Neurología: Cefalea Tensional vs Migraña (Diferencial)", "Pediatría: Calendario nacional de vacunación a los 2, 4 y 6 meses"] },
+                            { id: "s2d3", dateStr: "2026-07-22", dia: "Miércoles 22 Jul", tipo: "Simulacro", desc: "📝 SIMULACRO 2 (Parcial)", temas: ["Neumología: Criterios de Light (Trasudado vs Exudado)", "Cirugía: Hernias inguinales directas vs indirectas", "Epidemiología: Tipos de sesgos (Selección, Información, Confusión)"] },
+                            { id: "s2d4", dateStr: "2026-07-23", dia: "Jueves 23 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Cardiología: EKG - IAM con elevación de ST", "Pediatría: Crup Laríngeo (Laringotraqueítis) y corticoides", "Gestión de Salud: Ciclo de Deming o ciclo PHVA"] },
+                            { id: "s2d5", dateStr: "2026-07-24", dia: "Viernes 24 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Neurología: Ventana de ACV Isquémico y criterios de exclusión", "Infectología: VIH - Clasificación clínica e inmunológica por CD4", "Gastroenterología: Criterios de Ranson para Pancreatitis"] },
+                            { id: "s2d6", dateStr: "2026-07-25", dia: "Sábado 25 Jul", tipo: "Intensivo", desc: "Sábado de 5 Temas", temas: ["Gineco-Obstetricia: Ruptura Prematura de Membranas (RPM)", "Cirugía: Tríada de Charcot y Péntada de Reynolds (Colangitis)", "Neumología: Esquema de TBC de primera línea (2HRZE/4H3R3)", "Neonatología: Ictericia Neonatal Fisiológica vs Patológica", "Epidemiología: Diseños de estudio (Transversal vs Cohortes)"] },
+                            { id: "s2d7", dateStr: "2026-07-26", dia: "Domingo 26 Jul", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE SIMULACRO 3", temas: ["Simulacro con tiempo cronometrado estricto", "Taller de errores en pareja (Razonamiento clínico de fallas)"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 3,
+                        rango: "Del 27 de Julio al 2 de Agosto",
+                        dias: [
+                            { id: "s3d1", dateStr: "2026-07-27", dia: "Lunes 27 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Cardiología: Fibrilación Auricular y escala CHA2DS2-VASc", "Cirugía: Obstrucción intestinal (Clínica y quirúrgico)", "Salud Pública: Declaración de Alma-Ata y APS"] },
+                            { id: "s3d2", dateStr: "2026-07-28", dia: "Martes 28 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Gastroenterología: Encefalopatía Hepática (Escala de West Haven)", "Neurología: Estado Epiléptico (Benzodiacepinas y 2da línea)", "Pediatría: Desnutrición grave (Marasmo vs Kwashiorkor)"] },
+                            { id: "s3d3", dateStr: "2026-07-29", dia: "Miércoles 29 Jul", tipo: "Simulacro", desc: "📝 SIMULACRO 4 (Parcial)", temas: ["Infectología: Tratamiento de Malaria por P. vivax y P. falciparum", "Gineco-Obstetricia: Placenta previa vs DPPNI", "Epidemiología: Valor predictivo positivo/negativo y prevalencia"] },
+                            { id: "s3d4", dateStr: "2026-07-30", dia: "Jueves 30 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Neumología: Manejo de crisis asmática aguda según guías GINA", "Neonatología: RCP Neonatal (Pasos iniciales y VPP)", "Gestión de Salud: Indicadores de Donabedian (Estructura, Proceso, Resultado)"] },
+                            { id: "s3d5", dateStr: "2026-07-31", dia: "Viernes 31 Jul", tipo: "Normal", desc: "Estudio Diario", temas: ["Gastroenterología: Peritonitis Bacteriana Espontánea (PBE)", "Neurología: Signos meníngeos (Kernig y Brudzinski)", "Infectología: Profilaxis post-exposición (PEP) para VIH"] },
+                            { id: "s3d6", dateStr: "2026-08-01", dia: "Sábado 1 Ago", tipo: "Intensivo", desc: "Sábado de 5 Temas", temas: ["Gineco-Obstetricia: Sulfato de Magnesio en Preeclampsia (Intoxicación)", "Cirugía: Regla de 9 de Wallace y Fórmula de Parkland (Quemados)", "Cardiología: Soplos cardíacos (Estenosis Aórtica vs Insuficiencia Mitral)", "Pediatría: Bronquiolitis (Puntaje de Bierman y Piñeiro)", "Epidemiología: Ensayo Clínico Aleatorizado (Aleatorización, enmascaramiento)"] },
+                            { id: "s3d7", dateStr: "2026-08-02", dia: "Domingo 2 Ago", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE SIMULACRO 5", temas: ["Simulacro de alta fidelidad", "Taller de errores enfocado en patrones de respuestas dudosas"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 4,
+                        rango: "Del 3 al 9 de Agosto",
+                        dias: [
+                            { id: "s4d1", dateStr: "2026-08-03", dia: "Lunes 3 Ago", tipo: "Normal", desc: "Estudio Diario", temas: ["Neumología: Severidad de crisis asmática en niños (Pulmonary Score)", "Gineco-Obstetricia: Criterios de elegibilidad de anticonceptivos OMS", "Salud Pública: Modelo de Cuidado Integral de Salud (MCI)"] },
+                            { id: "s4d2", dateStr: "2026-08-04", dia: "Martes 4 Ago", tipo: "Normal", desc: "Estudio Diario", temas: ["Infectología: Bartonelosis (Fiebre de la Oroya y Verruga)", "Neurología: Parálisis Facial Central vs Periférica (Clínica)", "Cirugía: Manejo de politraumatizado y ecografía FAST"] },
+                            { id: "s4d3", dateStr: "2026-08-05", dia: "Miércoles 5 Ago", tipo: "Simulacro", desc: "📝 SIMULACRO 6 (Parcial)", temas: ["Gastroenterología: Abordaje de Ictericia Obstructiva", "Neonatología: Membrana Hialina vs Taquipnea Transitoria", "Epidemiología: Curvas ROC (Discriminación de pruebas)"] },
+                            { id: "s4d4", dateStr: "2026-08-06", dia: "Jueves 6 Ago", tipo: "Normal", desc: "Estudio Diario", temas: ["Cardiología: Antihipertensivos de primera línea (Manejo)", "Pediatría: Diferencial de enfermedades exantemáticas infantiles", "Gestión de Salud: Auditoría Médica y llenado de Historia Clínica"] },
+                            { id: "s4d5", dateStr: "2026-08-07", dia: "Viernes 7 Ago", tipo: "Normal", desc: "Estudio Diario", temas: ["Neurología: Trauma encéfalocraneano e indicaciones de TAC", "Infectología: Tratamiento empírico de Meningitis Aguda por edad", "Gastroenterología: Escalas Child-Pugh y puntuación MELD"] },
+                            { id: "s4d6", dateStr: "2026-08-08", dia: "Sábado 8 Ago", tipo: "Intensivo", desc: "Sábado de 5 Temas", temas: ["Gineco-Obstetricia: Maduración cervical e inducción (Bishop y Oxitocina)", "Cirugía: Hernia Incarcerada vs Hernia Estrangulada", "Cardiología: Angina Inestable vs IAM sin elevación (NSTEMI)", "Pediatría: IVU en niños (Criterios y toma de muestra)", "Salud Pública: Vigilancia Epidemiológica y Notificación Obligatoria"] },
+                            { id: "s4d7", dateStr: "2026-08-09", dia: "Domingo 9 Ago", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE SIMULACRO 7 (Cierre Fase 1)", temas: ["Simulacro 7 (Último de la Fase 1)", "Consolidación de debilidades generales en la bitácora"] }
+                        ]
+                    },
+                    {
+                        semanaNum: "Transición",
+                        rango: "10 y 11 de Agosto",
+                        dias: [
+                            { id: "std1", dateStr: "2026-08-10", dia: "Lunes 10 Ago", tipo: "Normal", desc: "Transición", temas: ["Neumología: Tromboembolismo Pulmonar (Wells, Ginebra, Dímero D)", "Gineco-Obstetricia: Manejo activo de la tercera etapa y hemorragia (4T)", "Epidemiología: Sesgo de publicación y Forest Plots"] },
+                            { id: "std2", dateStr: "2026-08-11", dia: "Martes 11 Ago", tipo: "Normal", desc: "Transición", temas: ["Cardiología: Soplos de Estenosis Mitral vs Insuficiencia Aórtica", "Infectología: Sepsis Neonatal Temprana vs Tardía", "Gestión de Salud: Planificación Estratégica en salud y Matriz FODA"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                faseId: "fase2",
+                faseTitulo: "⚡ FASE 2: Inmersión Total, Velocidad y Resistencia",
+                faseDesc: "Fase de máxima intensidad. Simulacros contrarreloj en las mañanas, talleres de errores cruzados en las tardes y fijación rápida de conceptos.",
+                semanas: [
+                    {
+                        semanaNum: 5,
+                        rango: "Del 12 al 16 de Agosto",
+                        dias: [
+                            { id: "s5d1", dateStr: "2026-08-12", dia: "Miércoles 12 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 8 (Diario)", temas: ["Cardiología: IC Descompensada - Clasificación de Stevenson", "Pediatría: Escala de Downes para dificultad respiratoria recién nacido", "Epidemiología: Riesgo Atribuible y Fracción Atribuible"] },
+                            { id: "s5d2", dateStr: "2026-08-13", dia: "Jueves 13 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 9 (Diario)", temas: ["Neurología: LCR en Meningitis Bacteriana, TBC, Viral y Fúngica", "Gineco-Obstetricia: Embarazo Ectópico y uso de Metotrexato", "Salud Pública: Objetivos de Desarrollo Sostenible (ODS)"] },
+                            { id: "s5d3", dateStr: "2026-08-14", dia: "Viernes 14 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 10 (Diario)", temas: ["Gastroenterología: Enfermedad Diverticular (Escala de Hinchey)", "Infectología: Serología de Fiebre Tifoidea (Mielo, Hemo, Reacciones)", "Gestión de Salud: Presupuesto por Resultados (PpR)"] },
+                            { id: "s5d4", dateStr: "2026-08-15", dia: "Sábado 15 Ago", tipo: "Intensivo_Diario", desc: "⏱️ SIMULACRO 11 + 5 Temas", temas: ["Neumología: NAC Tratamiento ambulatorio vs hospitalario", "Cirugía: Vólvulo de Sigmoides (Signo grano de café y destorsión)", "Gineco-Obstetricia: Mastitis Puerperal (Tratamiento)", "Neonatología: Aspiración de Líquido Amniótico Meconial (SALAM)", "Cardiología: SVA (Ritmos Desfibrilables vs No Desfibrilables)"] },
+                            { id: "s5d5", dateStr: "2026-08-16", dia: "Domingo 16 Ago", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE MEGA-SIMULACRO 12", temas: ["Simulador nacional cronometrado", "Taller de co-aprendizaje y descanso vespertino"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 6,
+                        rango: "Del 17 al 23 de Agosto",
+                        dias: [
+                            { id: "s6d1", dateStr: "2026-08-17", dia: "Lunes 17 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 13", temas: ["Infectología: Brucelosis (Rosa de Bengala y esquema antibiótico)", "Gineco-Obstetricia: Diabetes Gestacional (Test de O'Sullivan vs CTOG)", "Epidemiología: Error Tipo I (alfa) y Error Tipo II (beta)"] },
+                            { id: "s6d2", dateStr: "2026-08-18", dia: "Martes 18 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 14", temas: ["Cardiología: Miocardiopatías (Dilatada, Hipertrófica y Restrictiva)", "Cirugía: Colelitiasis vs Coledocolitiasis (Eco y Colangiorresonancia)", "Salud Pública: Transición Demográfica y Pirámide de Población"] },
+                            { id: "s6d3", dateStr: "2026-08-19", dia: "Miércoles 19 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 15", temas: ["Neurología: Alzheimer vs Demencia Vascular (Clínica diferencial)", "Pediatría: Otitis Media Aguda en niños e inicio de antibióticos", "Epidemiología: Niveles de Evidencia y Grados de Recomendación (GRADE)"] },
+                            { id: "s6d4", dateStr: "2026-08-20", dia: "Jueves 20 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 16", temas: ["Gastroenterología: Crohn vs Colitis Ulcerosa (Enf. Inflamatoria)", "Neonatología: Policitemia Neonatal (Criterios y exanguinotransfusión)", "Gestión de Salud: Seguro Integral de Salud (SIS) y regímenes"] },
+                            { id: "s6d5", dateStr: "2026-08-21", dia: "Viernes 21 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 17", temas: ["Neumología: Neumotórax a Tensión (Diagnóstico y manejo inmediato)", "Gineco-Obstetricia: Ca de Cuello Uterino (Cribado y PAP/IVAA)", "Epidemiología: Tendencia central y de dispersión"] },
+                            { id: "s6d6", dateStr: "2026-08-22", dia: "Sábado 22 Ago", tipo: "Intensivo_Diario", desc: "⏱️ SIMULACRO 18 + 5 Temas", temas: ["Infectología: Infecciones SNC en VIH (Toxoplasmosis y Criptococosis)", "Gastroenterología: Severidad de Pancreatitis (Criterios de Balthazar)", "Gineco-Obstetricia: Enfermedad Inflamatoria Pélvica (EIP)", "Cirugía: Apendicitis en gestantes y adulto mayor", "Pediatría: Enuresis Nocturna Infantil (Criterios y manejo)"] },
+                            { id: "s6d7", dateStr: "2026-08-23", dia: "Domingo 23 Ago", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE MEGA-SIMULACRO 19", temas: ["Examen integrado de resistencia de 100 preguntas", "Corrección cruzada de fallas en pareja"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 7,
+                        rango: "Del 24 al 30 de Agosto",
+                        dias: [
+                            { id: "s7d1", dateStr: "2026-08-24", dia: "Lunes 24 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 20", temas: ["Cardiología: RCP Básico en adultos (Masaje y Relación 30:2)", "Gineco-Obstetricia: Amenorrea Secundaria (Algoritmo de descarte)", "Epidemiología: Correlación de Pearson y Regresión Lineal"] },
+                            { id: "s7d2", dateStr: "2026-08-25", dia: "Martes 25 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 21", temas: ["Neurología: Parkinson (Clínica y manejo inicial con Levodopa)", "Pediatría: Maltrato Infantil (Criterios de sospecha y protocolo)", "Salud Pública: Intoxicación ocupacional crónica por metales (Plomo, Mercurio)"] },
+                            { id: "s7d3", dateStr: "2026-08-26", dia: "Miércoles 26 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 22", temas: ["Gastroenterología: Cáncer Gástrico (Clasificación de Lauren y Bormann)", "Infectología: Parásitos comunes (Giardia, Enterobius, Ameba)", "Gestión de Salud: Triage START en medicina de desastres"] },
+                            { id: "s7d4", dateStr: "2026-08-27", dia: "Jueves 27 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 23", temas: ["Neumología: Derrame Pleural Paraneumónico Complicado vs Empiema", "Gineco-Obstetricia: Inducción fallida de parto e hiperdinamia", "Epidemiología: Metaanálisis (Heterogeneidad e interpretación de Forest Plot)"] },
+                            { id: "s7d5", dateStr: "2026-08-28", dia: "Viernes 28 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 24", temas: ["Cardiología: Fiebre Reumática Aguda (Jones actualizados)", "Neonatología: Enterocolitis Necrotizante (Estadios de Bell)", "Gestión de Salud: Acreditación de establecimientos de salud (Etapas)"] },
+                            { id: "s7d6", dateStr: "2026-08-29", dia: "Sábado 29 Ago", tipo: "Intensivo_Diario", desc: "⏱️ SIMULACRO 25 + 5 Temas", temas: ["Neurología: Síndrome de hernia uncal (Clínica pupilar ipsilateral)", "Infectología: TBC Extrapulmonar (Meningitis Tuberculosa y Mal de Pott)", "Gastroenterología: Absceso Hepático Amebiano vs Piógeno", "Gineco-Obstetricia: Isoinmunización Rh (Inmunoglobulina Anti-D)", "Cirugía: Oclusión Arterial Aguda de Extremidades (Las 6 P)"] },
+                            { id: "s7d7", dateStr: "2026-08-30", dia: "Domingo 30 Ago", tipo: "Simulacro_Dom", desc: "🏆 DOMINGO DE MEGA-SIMULACRO 26 (Último)", temas: ["Simulación de entrenamiento final total", "Taller de cierre rápido y desconexión el domingo tarde"] }
+                        ]
+                    },
+                    {
+                        semanaNum: 8,
+                        rango: "Del 31 de Agosto al 1 de Septiembre",
+                        dias: [
+                            { id: "s8d1", dateStr: "2026-08-31", dia: "Lunes 31 Ago", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 27", temas: ["Cardiología: Fármacos seguros y contraindicados en embarazo", "Pediatría: Estadios de Tanner (Maduración sexual en varones y mujeres)", "Epidemiología: Curvas de supervivencia de Kaplan-Meier e interpretación Log-rank test"] },
+                            { id: "s8d2", dateStr: "2026-09-01", dia: "Martes 1 Sep", tipo: "Simulacro_Diario", desc: "⏱️ SIMULACRO 28 (Examen final de velocidad)", temas: ["Infectología: Sífilis Gestacional y Congénita (Diagnóstico y Penicilina)", "Gastroenterología: Hernias diafragmáticas (Deslizamiento vs Paraesofágica)", "Salud Pública: Salud Ocupacional (Incapacidad laboral)"] }
+                        ]
+                    }
+                ]
+            },
+            {
+                faseId: "final",
+                faseTitulo: "🛑 RECTA FINAL: Descompresión y Memoria",
+                faseDesc: "Fase de consolidación a corto plazo. Cero simulacros nuevos para regular el nivel de cortisol y asegurar óptima lucidez el gran día.",
+                semanas: [
+                    {
+                        semanaNum: 9,
+                        rango: "Últimos 4 días antes del examen",
+                        dias: [
+                            { id: "s9d1", dateStr: "2026-09-02", dia: "Miércoles 2 Sep", tipo: "Flash", desc: "Día de Escalas Clínicas Flash", temas: ["Repaso rápido de CURB-65, Ranson, Wells, Child-Pugh, Forrest, Glasgow, APGAR, Silverman, Alvarado, Bishop", "Interrogatorio cruzado rápido en pareja"] },
+                            { id: "s9d2", dateStr: "2026-09-03", dia: "Jueves 3 Sep", tipo: "Flash", desc: "Día de Fórmulas Críticas y Logística", temas: ["Fórmulas: Parkland, Déficit de agua libre, Anión gap, dosificación pediátrica de emergencia", "Alistamiento logístico y reconocimiento de ruta al local"] },
+                            { id: "s9d3", dateStr: "2026-09-04", dia: "Viernes 4 Sep", tipo: "Flash", desc: "Lectura Pasiva y Desconexión", temas: ["Lectura ultra relajada de esquemas terapéuticos clave", "Caminata al aire libre, comida ligera, y dormir un mínimo reparador de 8 horas"] },
+                            { id: "s9d4", dateStr: "2026-09-05", dia: "Sábado 5 Sep", tipo: "Descanso", desc: "DESCANSO ABSOLUTO", temas: ["Prohibido tocar libros o hablar de temas médicos", "Dispersión total de la mente para desaturar los receptores neuronales"] },
+                            { id: "s9d5", dateStr: "2026-09-06", dia: "Domingo 6 Sep", tipo: "Examen", desc: "🏆 6 DE SEPTIEMBRE: ¡DÍA DEL EXAMEN!", temas: ["Desayuno balanceado sin irritantes", "Llegada anticipada al local", "¡Demuestren en el papel el fruto de este enorme esfuerzo conjunto!"] }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let progress = { userA: {}, userB: {} };
+
+        const specialtiesConfig = {
+            "Neurología": { icon: "🧠", text: "text-purple-400", bg: "bg-purple-950/35 border-purple-900/45" },
+            "Cardiología": { icon: "❤️", text: "text-rose-400", bg: "bg-rose-950/35 border-rose-900/45" },
+            "Neumología": { icon: "🫁", text: "text-sky-400", bg: "bg-sky-950/35 border-sky-900/45" },
+            "Gastroenterología": { icon: "🍕", text: "text-amber-400", bg: "bg-amber-950/35 border-amber-900/45" },
+            "Infectología": { icon: "🦠", text: "text-lime-400", bg: "bg-lime-950/35 border-lime-900/45" },
+            "Gineco-Obstetricia": { icon: "🤰", text: "text-fuchsia-400", bg: "bg-fuchsia-950/35 border-fuchsia-900/45" },
+            "Pediatría": { icon: "👶", text: "text-cyan-400", bg: "bg-cyan-950/35 border-cyan-900/45" },
+            "Neonatología": { icon: "🍼", text: "text-teal-400", bg: "bg-teal-950/35 border-teal-900/45" },
+            "Cirugía": { icon: "🔪", text: "text-indigo-400", bg: "bg-indigo-950/35 border-indigo-900/45" },
+            "Salud Pública": { icon: "📊", text: "text-emerald-400", bg: "bg-emerald-950/35 border-emerald-900/45" },
+            "Gestión de Salud": { icon: "🏢", text: "text-teal-300", bg: "bg-teal-950/35 border-teal-900/45" },
+            "Epidemiología": { icon: "📈", text: "text-emerald-300", bg: "bg-emerald-950/35 border-emerald-900/45" }
+        };
+
+        function getSpecialtyStyle(temaText) {
+            for (const key in specialtiesConfig) {
+                if (temaText.toLowerCase().includes(key.toLowerCase())) {
+                    return { key, ...specialtiesConfig[key] };
+                }
+            }
+            return { key: "General", icon: "📖", text: "text-slate-300", bg: "bg-slate-900/40 border-slate-800/80" };
+        }
+
+        // GUARDAR CAMBIOS EN LA NUBE (FIREBASE)
+        async function saveProgressRemote() {
+            try {
+                await setDoc(docRef, progress);
+            } catch (e) {
+                console.error("Error al sincronizar con Firebase:", e);
+                showToast("Error de sincronización en la nube", "error");
+            }
+        }
+
+        function updateMetrics() {
+            let totalTasks = 0;
+            let countA = 0;
+            let countB = 0;
+
+            cronograma.forEach(fase => {
+                fase.semanas.forEach(semana => {
+                    semana.dias.forEach(dia => {
+                        if (dia.desc) {
+                            totalTasks++;
+                            const keySim = `${dia.id}_sim`;
+                            if (progress.userA[keySim]) countA++;
+                            if (progress.userB[keySim]) countB++;
+                        }
+                        dia.temas.forEach((tema, idx) => {
+                            totalTasks++;
+                            const keyTema = `${dia.id}_t${idx}`;
+                            if (progress.userA[keyTema]) countA++;
+                            if (progress.userB[keyTema]) countB++;
+                        });
+                    });
+                });
+            });
+
+            document.querySelectorAll('.total-tasks').forEach(el => el.textContent = totalTasks);
+            
+            document.getElementById('userA-count').textContent = countA;
+            const pctA = totalTasks > 0 ? Math.round((countA / totalTasks) * 100) : 0;
+            document.getElementById('userA-pct').textContent = `${pctA}%`;
+            document.getElementById('userA-bar').style.width = `${pctA}%`;
+
+            document.getElementById('userB-count').textContent = countB;
+            const pctB = totalTasks > 0 ? Math.round((countB / totalTasks) * 100) : 0;
+            document.getElementById('userB-pct').textContent = `${pctB}%`;
+            document.getElementById('userB-bar').style.width = `${pctB}%`;
+        }
+
+        function updateCountdown() {
+            const examDate = new Date('2026-09-06T00:00:00');
+            const now = new Date();
+            const difference = examDate - now;
+            const daysLeft = Math.ceil(difference / (1000 * 60 * 60 * 24));
+            
+            const daysEl = document.getElementById('days-left');
+            if (daysLeft > 0) {
+                daysEl.textContent = `${daysLeft} días`;
+            } else if (daysLeft === 0) {
+                daysEl.textContent = "¡Hoy!";
+            } else {
+                daysEl.textContent = "Finalizado";
+            }
+        }
+
+        function getDayStatus(dateStr, user) {
+            let foundDia = null;
+            for (const fase of cronograma) {
+                for (const semana of fase.semanas) {
+                    const match = semana.dias.find(d => d.dateStr === dateStr);
+                    if (match) { foundDia = match; break; }
+                }
+                if (foundDia) break;
+            }
+            if (!foundDia) return null;
+
+            let total = 0;
+            let completed = 0;
+            if (foundDia.desc) {
+                total++;
+                if (progress[user][`${foundDia.id}_sim`]) completed++;
+            }
+            foundDia.temas.forEach((_, idx) => {
+                total++;
+                if (progress[user][`${foundDia.id}_t${idx}`]) completed++;
+            });
+            return { total, completed, isDone: completed > 0 };
+        }
+
+        function calculateUserStreak(user) {
+            const getLocalDateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const todayStr = getLocalDateString(new Date());
+            const yesterdayObj = new Date();
+            yesterdayObj.setDate(yesterdayObj.getDate() - 1);
+            const yesterdayStr = getLocalDateString(yesterdayObj);
+
+            let streak = 0;
+            let checkDate = new Date();
+            let todayStatus = getDayStatus(todayStr, user);
+
+            if (todayStatus && todayStatus.isDone) {
+                while (true) {
+                    let dStr = getLocalDateString(checkDate);
+                    let status = getDayStatus(dStr, user);
+                    if (status && status.isDone) {
+                        streak++;
+                        checkDate.setDate(checkDate.getDate() - 1);
+                    } else { break; }
+                }
+            } else {
+                let yesterdayStatus = getDayStatus(yesterdayStr, user);
+                if (yesterdayStatus && yesterdayStatus.isDone) {
+                    checkDate.setDate(checkDate.getDate() - 1);
+                    while (true) {
+                        let dStr = getLocalDateString(checkDate);
+                        let status = getDayStatus(dStr, user);
+                        if (status && status.isDone) {
+                            streak++;
+                            checkDate.setDate(checkDate.getDate() - 1);
+                        } else { break; }
+                    }
+                } else { streak = 0; }
+            }
+            return streak;
+        }
+
+        function generateOwlSVG(state, colorClass, streakCount) {
+            const mainColor = colorClass === "emerald" ? "#10b981" : "#06b6d4";
+            const darkColor = colorClass === "emerald" ? "#047857" : "#0e7490";
+            const lightColor = colorClass === "emerald" ? "#a7f3d0" : "#cffafe";
+
+            let wingClassLeft = "", wingClassRight = "", bodyClass = "", eyesMarkup = "", tearMarkup = "", accessoryMarkup = "", balloonText = "";
+
+            if (state === "SUPER_EXCITED") {
+                wingClassLeft = "anim-wing-l"; wingClassRight = "anim-wing-r"; bodyClass = "anim-float";
+                eyesMarkup = `<path d="M 32 45 Q 40 37 48 45" stroke="black" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 58 45 Q 66 37 74 45" stroke="black" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+                accessoryMarkup = `<circle cx="53" cy="18" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><circle cx="53" cy="18" r="3" fill="#94a3b8"/><path d="M 40 70 Q 53 85 66 70" stroke="#64748b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+                balloonText = streakCount > 1 ? `¡Racha de ${streakCount} días! 🔥` : "¡Estudio de hoy listo! 🎯";
+            } else if (state === "PENDING_STUDY") {
+                bodyClass = "anim-studying";
+                eyesMarkup = `<circle cx="40" cy="45" r="8" fill="white" stroke="#334155" stroke-width="1.5"/><circle cx="66" cy="45" r="8" fill="white" stroke="#334155" stroke-width="1.5"/><circle cx="42" cy="45" r="3" fill="black"/><circle cx="64" cy="45" r="3" fill="black"/><circle cx="40" cy="45" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/><circle cx="66" cy="45" r="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/><line x1="50" y1="45" x2="56" y2="45" stroke="#f59e0b" stroke-width="2.5"/>`;
+                accessoryMarkup = `<rect x="70" y="65" width="14" height="14" rx="2" fill="#ef4444"/><path d="M 84 68 Q 88 72 84 76" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round"/><g class="anim-steam"><path d="M 73 60 Q 75 56 73 52" stroke="#e2e8f0" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`;
+                balloonText = "¡Toma un café y mantén tu racha! ☕";
+            } else {
+                bodyClass = "anim-sigh";
+                eyesMarkup = `<path d="M 32 41 Q 40 47 48 43" stroke="black" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M 58 43 Q 66 47 74 41" stroke="black" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+                tearMarkup = `<circle cx="38" cy="54" r="3" fill="#3b82f6" class="anim-tear"/><circle cx="68" cy="54" r="3" fill="#3b82f6" class="anim-tear" style="animation-delay: 0.9s;"/>`;
+                balloonText = "¡Búho triste! Toca repasar hoy. 😢";
+            }
+
+            return `
+                <div class="relative group cursor-help ${bodyClass}">
+                    <svg viewBox="0 0 106 106" class="w-20 h-20">
+                        <ellipse cx="53" cy="58" rx="30" ry="34" fill="${mainColor}" />
+                        <polygon points="26,32 38,22 44,34" fill="${darkColor}" />
+                        <polygon points="80,32 68,22 62,34" fill="${darkColor}" />
+                        <ellipse cx="53" cy="68" rx="18" ry="18" fill="${lightColor}" />
+                        <path d="M 45 65 Q 53 70 61 65" stroke="${darkColor}" stroke-width="1.5" fill="none" />
+                        <path d="M 48 71 Q 53 76 58 71" stroke="${darkColor}" stroke-width="1.5" fill="none" />
+                        ${state !== "PENDING_STUDY" ? `<circle cx="40" cy="45" r="10" fill="white" /><circle cx="66" cy="45" r="10" fill="white" />` : ''}
+                        ${eyesMarkup}
+                        <polygon points="50,48 56,48 53,56" fill="#f97316" />
+                        <path d="M 23 48 Q 10 56 20 74" stroke="${darkColor}" stroke-width="4" fill="${mainColor}" stroke-linecap="round" class="${wingClassLeft}" />
+                        <path d="M 83 48 Q 96 56 86 74" stroke="${darkColor}" stroke-width="4" fill="${mainColor}" stroke-linecap="round" class="${wingClassRight}" />
+                        <ellipse cx="44" cy="91" rx="4" ry="3" fill="#f97316" />
+                        <ellipse cx="62" cy="91" rx="4" ry="3" fill="#f97316" />
+                        ${accessoryMarkup} ${tearMarkup}
+                    </svg>
+                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-32 bg-slate-950 border border-slate-850 text-[10px] text-slate-200 text-center rounded-xl p-2.5 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none shadow-2xl z-30">
+                        ${balloonText}
+                        <div class="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1 border-4 border-transparent border-t-slate-950"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateStreakOwls() {
+            const getLocalDateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const todayStr = getLocalDateString(new Date());
+
+            ['userA', 'userB'].forEach(user => {
+                const streak = calculateUserStreak(user);
+                document.getElementById(`${user}-streak-count`).textContent = streak;
+                const flameEl = document.getElementById(`${user}-streak-flame`);
+                if (streak > 0) {
+                    flameEl.textContent = "🔥";
+                } else {
+                    flameEl.textContent = "❄️";
+                }
+
+                let state = "STREAK_BROKEN";
+                const todayStatus = getDayStatus(todayStr, user);
+                if (todayStatus && todayStatus.isDone) {
+                    state = "SUPER_EXCITED";
+                } else if (streak > 0) {
+                    state = "PENDING_STUDY";
+                }
+
+                document.getElementById(`${user}-owl-container`).innerHTML = generateOwlSVG(state, user === 'userA' ? 'emerald' : 'cyan', streak);
+            });
+        }
+
+        let currentPhaseFilter = 'all';
+        let searchQuery = '';
+
+        function renderCronograma() {
+            const container = document.getElementById('cronograma-container');
+            container.innerHTML = '';
+
+            const getLocalDateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const todayStr = getLocalDateString(new Date());
+
+            cronograma.forEach(fase => {
+                if (currentPhaseFilter !== 'all' && fase.faseId !== currentPhaseFilter) return;
+
+                const faseBlock = document.createElement('div');
+                faseBlock.className = "bg-slate-900/10 border border-slate-900 rounded-2xl p-6 shadow-md";
+                faseBlock.innerHTML = `
+                    <div class="border-b border-slate-900 pb-4 mb-6 text-center">
+                        <h2 class="text-lg font-black text-slate-100 tracking-tight">${fase.faseTitulo}</h2>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed max-w-2xl mx-auto">${fase.faseDesc}</p>
+                    </div>
+                    <div class="space-y-6" id="fase-container-${fase.faseId}"></div>
+                `;
+                container.appendChild(faseBlock);
+                const faseContent = document.getElementById(`fase-container-${fase.faseId}`);
+
+                fase.semanas.forEach(semana => {
+                    const filteredDias = semana.dias.filter(dia => {
+                        if (!searchQuery) return true;
+                        return dia.dia.toLowerCase().includes(searchQuery) || 
+                               dia.desc.toLowerCase().includes(searchQuery) || 
+                               dia.temas.some(t => t.toLowerCase().includes(searchQuery));
+                    });
+
+                    if (filteredDias.length === 0) return;
+
+                    const semanaBlock = document.createElement('div');
+                    semanaBlock.className = "space-y-4";
+                    semanaBlock.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-black text-emerald-400 uppercase tracking-wider">Semana ${semana.semanaNum}</span>
+                            <span class="text-[10px] text-slate-500 font-bold">(${semana.rango})</span>
+                            <div class="flex-1 h-px bg-slate-900/80"></div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4" id="semana-container-${fase.faseId}-${semana.semanaNum}"></div>
+                    `;
+                    faseContent.appendChild(semanaBlock);
+                    const semanaContent = document.getElementById(`semana-container-${fase.faseId}-${semana.semanaNum}`);
+
+                    filteredDias.forEach(dia => {
+                        const card = document.createElement('div');
+                        const isToday = dia.dateStr === todayStr;
+                        card.id = `day-card-${dia.dateStr}`;
+
+                        let borderStyle = "border-slate-900";
+                        let bgStyle = "bg-slate-950/40";
+                        let glowClass = "";
+
+                        if (isToday) {
+                            borderStyle = "border-emerald-500/80 border-2";
+                            bgStyle = "bg-emerald-950/10";
+                            glowClass = "glow-today";
+                        } else if (dia.tipo.includes("Simulacro")) {
+                            borderStyle = "border-amber-900/60 border-l-4 border-l-amber-500";
+                            bgStyle = "bg-amber-950/10";
+                        }
+
+                        card.className = `border ${borderStyle} ${bgStyle} ${glowClass} rounded-2xl p-5 shadow-sm transition-all hover:scale-[1.01] duration-200 relative`;
+                        
+                        let htmlContent = "";
+                        if (isToday) {
+                            htmlContent += `<div class="absolute -top-3 right-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-[9px] font-black px-2.5 py-0.5 rounded-full shadow-lg">⭐ ESTUDIO DE HOY</div>`;
+                        }
+
+                        htmlContent += `
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3 pb-2.5 border-b border-slate-900">
+                                <div>
+                                    <span class="text-xs sm:text-sm font-extrabold text-slate-200">${dia.dia}</span>
+                                    <span class="text-[10px] text-slate-400 font-semibold ml-2">(${dia.desc})</span>
+                                </div>
+                                <div class="text-[9px] font-black tracking-wider px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 uppercase">
+                                    ${dia.tipo.replace('_', ' ')}
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                        `;
+
+                        if (dia.desc) {
+                            const keySim = `${dia.id}_sim`;
+                            const checkA = progress.userA[keySim] ? 'bg-emerald-500 text-slate-950 border-emerald-500 font-extrabold' : 'bg-slate-950 text-slate-400 border-slate-800';
+                            const checkB = progress.userB[keySim] ? 'bg-cyan-500 text-slate-950 border-cyan-500 font-extrabold' : 'bg-slate-950 text-slate-400 border-slate-800';
+
+                            htmlContent += `
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/80 border border-slate-900">
+                                    <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">📌 ${dia.desc}</span>
+                                    <div class="flex items-center gap-2">
+                                        <button onclick="window.toggleCustomBtn('${dia.id}_sim', 'userA')" class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${checkA}">Vivi</button>
+                                        <button onclick="window.toggleCustomBtn('${dia.id}_sim', 'userB')" class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${checkB}">Alex</button>
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        dia.temas.forEach((tema, idx) => {
+                            const keyTema = `${dia.id}_t${idx}`;
+                            const checkA = progress.userA[keyTema] ? 'bg-emerald-500 text-slate-950 border-emerald-500 font-extrabold' : 'bg-slate-950 text-slate-400 border-slate-800';
+                            const checkB = progress.userB[keyTema] ? 'bg-cyan-500 text-slate-950 border-cyan-500 font-extrabold' : 'bg-slate-950 text-slate-400 border-slate-800';
+                            const spec = getSpecialtyStyle(tema);
+                            const cleanedTema = tema.replace(/^([a-zA-Z-ÁÉÍÓÚáéíóú\s]+):/, '');
+
+                            htmlContent += `
+                                <div class="flex items-center justify-between p-2.5 rounded-xl border transition-all hover:bg-slate-900/20 ${spec.bg}">
+                                    <div class="flex items-center gap-2 pr-4 min-w-0">
+                                        <span class="text-xs shrink-0 select-none">${spec.icon}</span>
+                                        <div class="min-w-0 text-left">
+                                            <span class="text-[9px] font-extrabold uppercase tracking-wide block ${spec.text}">${spec.key}</span>
+                                            <span class="text-xs text-slate-200 font-medium block truncate">${cleanedTema}</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <button onclick="window.toggleCustomBtn('${keyTema}', 'userA')" class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${checkA}">Vivi</button>
+                                        <button onclick="window.toggleCustomBtn('${keyTema}', 'userB')" class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-lg border transition-all ${checkB}">Alex</button>
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        htmlContent += `</div>`;
+                        card.innerHTML = htmlContent;
+                        semanaContent.appendChild(card);
+                    });
+                });
+            });
+        }
+
+        // FUNCIÓN GLOBAL PARA LLEVAR DIRECTO A LOS TEMAS DE HOY
+        window.goToToday = function() {
+            const getLocalDateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const todayStr = getLocalDateString(new Date());
+            
+            // Si estamos filtrando una fase, resetear a 'all' para garantizar que se encuentre el día de hoy
+            if (currentPhaseFilter !== 'all') {
+                switchPhase('all');
+            }
+
+            const todayCard = document.getElementById(`day-card-${todayStr}`);
+            if (todayCard) {
+                todayCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                todayCard.classList.add('ring-4', 'ring-emerald-400');
+                setTimeout(() => {
+                    todayCard.classList.remove('ring-4', 'ring-emerald-400');
+                }, 2000);
+            } else {
+                showToast("No hay un tema programado exactamente para el día de hoy.", "error");
+            }
+        };
+
+        window.toggleCustomBtn = function(key, user) {
+            progress[user][key] = !progress[user][key];
+            saveProgressRemote();
+            renderCronograma();
+            updateMetrics();
+            updateStreakOwls();
+        };
+
+        window.switchPhase = function(phaseId) {
+            currentPhaseFilter = phaseId;
+            document.querySelectorAll('.phase-tab').forEach(tab => {
+                tab.className = "phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center text-slate-400 hover:text-slate-200";
+            });
+            document.getElementById(`tab-${phaseId}`).className = "phase-tab py-2 px-4 rounded-lg font-bold text-xs transition-all whitespace-nowrap flex-1 text-center bg-slate-800 text-slate-100 shadow-md";
+            renderCronograma();
+        };
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderCronograma();
+        });
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isSuccess = type === 'success';
+            toast.className = `transform translate-y-5 opacity-0 transition-all duration-300 border px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 bg-slate-900 pointer-events-auto max-w-sm ${isSuccess ? 'border-emerald-500 text-emerald-200' : 'border-rose-500 text-rose-200'}`;
+            toast.innerHTML = `<span class="text-lg">${isSuccess ? '✅' : '❌'}</span><span class="text-[11px] font-bold">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.remove('translate-y-5', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-5', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ESCUCHADOR EN TIEMPO REAL DE FIREBASE FIRESTORE
+        onSnapshot(docRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                progress.userA = data.userA || {};
+                progress.userB = data.userB || {};
+            } else {
+                setDoc(docRef, { userA: {}, userB: {} });
+            }
+            renderCronograma();
+            updateMetrics();
+            updateStreakOwls();
+        }, (error) => {
+            console.error("Error al escuchar cambios en Firestore:", error);
+        });
+
+        // INICIALIZACIÓN
+        window.onload = function() {
+            updateCountdown();
+            // Opcional: Desplazarse automáticamente al día de hoy al cargar la página
+            setTimeout(goToToday, 600);
+        };
+    </script>
+</body>
+</html>
