@@ -205,7 +205,7 @@
         <p class="mt-1 font-light opacity-80">Sincronización en la nube mediante Firebase Firestore activada.</p>
     </footer>
 
-    <!-- SDK DE FIREBASE CORREGIDO -->
+    <!-- SDK DE FIREBASE CORREGIDO Y PROTEGIDO -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -221,7 +221,7 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app); // Inicialización corregida
+        const db = getFirestore(app);
         const docRef = doc(db, "progreso", "residencia_compartido");
 
         const cronograma = [
@@ -389,10 +389,12 @@
 
         async function saveProgressRemote() {
             try {
+                // Guardar localmente siempre
+                localStorage.setItem('backup_progress', JSON.stringify(progress));
                 await setDoc(docRef, progress);
             } catch (e) {
                 console.error("Error al sincronizar con Firebase:", e);
-                showToast("Error de sincronización en la nube", "error");
+                showToast("Guardado local activo. Error al conectar a la nube.", "error");
             }
         }
 
@@ -728,7 +730,7 @@
                     todayCard.classList.remove('ring-4', 'ring-emerald-400');
                 }, 2000);
             } else {
-                showToast("Hoy (21 de julio) corresponde estudiar la Fase 1. ¡Búscala en la Semana 2!", "error");
+                showToast("Día no encontrado en el rango actual.", "error");
             }
         };
 
@@ -768,19 +770,35 @@
             }, 3500);
         }
 
+        // Manejador de estado resistente con protección contra reseteos y fallback local
         onSnapshot(docRef, (docSnap) => {
             if (docSnap.exists()) {
                 const data = docSnap.data();
                 progress.userA = data.userA || {};
                 progress.userB = data.userB || {};
+                localStorage.setItem('backup_progress', JSON.stringify(progress));
             } else {
-                setDoc(docRef, { userA: {}, userB: {} });
+                const localData = localStorage.getItem('backup_progress');
+                if (localData) {
+                    progress = JSON.parse(localData);
+                    saveProgressRemote();
+                } else {
+                    setDoc(docRef, { userA: {}, userB: {} });
+                }
             }
             renderCronograma();
             updateMetrics();
             updateStreakOwls();
         }, (error) => {
             console.error("Error al escuchar cambios en Firestore:", error);
+            const localData = localStorage.getItem('backup_progress');
+            if (localData) {
+                progress = JSON.parse(localData);
+                renderCronograma();
+                updateMetrics();
+                updateStreakOwls();
+            }
+            showToast("Sin conexión a la nube. Usando copia local.", "error");
         });
 
         window.onload = function() {
